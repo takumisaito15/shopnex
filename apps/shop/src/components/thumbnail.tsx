@@ -47,15 +47,16 @@ const ImageOrPlaceholder = ({
     image,
     size,
 }: { image?: string } & Pick<ThumbnailProps, "size">) => {
+    if (process.env.NODE_ENV === "production") {
+        console.log("Thumbnail image src:", image);
+    }
     return image ? (
-        <Image
-            alt="Thumbnail"
-            className="absolute inset-0 object-cover object-center"
-            draggable={false}
-            fill
-            quality={50}
-            sizes="(max-width: 576px) 280px, (max-width: 768px) 360px, (max-width: 992px) 480px, 800px"
+        <img
+            alt="Product image"
             src={image}
+            className="absolute inset-0 rounded-rounded object-cover h-full"
+            loading="lazy"
+            decoding="async"
         />
     ) : (
         <div className="w-full h-full absolute inset-0 flex items-center justify-center">
